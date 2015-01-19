@@ -12,7 +12,7 @@ When the feed processes a document, it sends it to `DocChanged` on the change ca
 processEntry:
 * The change cache maintains a map, receivedSeqs, of all sequences that have been received (a map of empty struct, indexed by seq id).  processEntry checks if the sequence has already been received, and if not, adds to this map.   
 * buffers the sequences:
-* * If the sequence is the expected next sequence, calls _addToCache
+  * If the sequence is the expected next sequence, calls _addToCache
 * * If there are missing sequences, pushes to pendingLogs.  
 * * If there are more than 10000 (MaxChannelLogPendingCount) pending, it gives up and writes the oldest.
 
