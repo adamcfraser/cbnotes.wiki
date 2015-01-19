@@ -1,8 +1,23 @@
 ### Change Cache
 
-The change cache maintains the collection of channel caches.  
+The change cache manages interaction between the server feed and the channel caches.  
 
-It's initialized with a sequence number.  
+On Sync Gateway startup, it sets an 'initialSequence' value to the current sequence number for the database (retrieved from the _sync:seq document using the DB's sequence allocator).  
+
+When the feed processes a document, it sends it to `DocChanged` on the change cache, which: 
+* Ignores any docs with sequences sent prior to startup (earlier than initialSequence).
+*   
+* Checks the channels on the doc, and sends an onChange to each channel
+
+processEntry:
+* The change cache maintains a map, receivedSeqs, of all sequences that have been received (a map of empty struct, indexed by seq id).  processEntry checks if the sequence has already been received, and if not, adds to this map.   
+* buffers the sequences:
+* * If the sequence is the expected next sequence, calls _addToCache
+* * If there are missing sequences, pushes to pendingLogs.  
+* * If there are more than 10000 (MaxChannelLogPendingCount) pending, it gives up and writes the oldest.
+
+* If it receives an out of order sequence that's later than the initial sequence:
+
 
 
 ### Channel Caches
