@@ -12,12 +12,16 @@ When the feed processes a document, it sends it to `DocChanged` on the change ca
 processEntry:
 * The change cache maintains a map, receivedSeqs, of all sequences that have been received (a map of empty struct, indexed by seq id).  processEntry checks if the sequence has already been received, and if not, adds to this map.   
 * buffers the sequences:
-  * If the sequence is the expected next sequence, calls _addToCache
-* * If there are missing sequences, pushes to pendingLogs.  
-* * If there are more than 10000 (MaxChannelLogPendingCount) pending, it gives up and writes the oldest.
+  * If the sequence is the expected next sequence, calls _addToCache.  Checks for next sequence in pendingLogs - if found, pops from queue and does _addToCache
+  * If there are missing sequences, pushes to pendingLogs priority queue  
+  * If there are more than 10000 (MaxChannelLogPendingCount) pending, it gives up and writes the oldest.
+  * If it receives an out of order sequence that's later than the initial sequence, logs a warning to the Cache log channel and adds to cache
 
-* If it receives an out of order sequence that's later than the initial sequence:
--- todo: change_cache.266
+_addToCache(change):
+* updates change cache's 'nextSequence' to change.sequence + 1
+* for each channel, calls channelCache.addToCache
+
+
 
 
 
