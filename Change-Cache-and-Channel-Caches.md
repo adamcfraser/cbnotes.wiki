@@ -17,6 +17,7 @@ processEntry:
 * * If there are more than 10000 (MaxChannelLogPendingCount) pending, it gives up and writes the oldest.
 
 * If it receives an out of order sequence that's later than the initial sequence:
+-- todo: change_cache.266
 
 
 
