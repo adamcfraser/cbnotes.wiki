@@ -20,5 +20,11 @@ Has a periodic cleanup function that looks for documents that have been in the p
 
 
 ### Channel Caches
-A channel cache stores a recent history of revisions seen on the feed in memory.
+A channel cache stores a recent history of revisions seen on the feed in memory.  Has a min and max cache size (50/500).  Retains the minimum (when available).  When cache size is higher than min but below max, revisions are kept for 60 seconds.
+
+A channel cache maintains a `cacheValidFrom` value.  
+
+The `GetChanges` method takes a 'since sequence' as input (options.Since.Seq).  If this value is larger than cacheValidFrom, the cache returns the data from the cache.  If not, it executes a view query to satisfy the query.  If there's room in the cache, it backfills the result of the query into the cache and updates `cacheValidFrom`.
+
+When the change cache gets a new revision from the feed for a given channel, it calls `addToCache` on the channel cache. In addition to adding that entry to the cache, this triggers a cache pruning (based on min size, timeout)
 
