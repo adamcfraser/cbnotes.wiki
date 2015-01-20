@@ -7,5 +7,5 @@
 
 ## Continuous case
 
-* Basically runs a loop that does doing the equivalent of the non-continuous case.  The first run of the loop is the same as the non-continuous case.  Subsequent iterations set `since`=`lastSeq` from the previous iteration.  
+* Basically runs a loop that does the equivalent of the non-continuous case in each iteration.  The first run of the loop is the same as the non-continuous case.  Subsequent iterations set `since`=`lastSeq` from the previous iteration.  
 * The loop pauses after each iteration waiting for notification that new updates have come through on the feed. Notifications are managed by the Change cache (which works the feed).
