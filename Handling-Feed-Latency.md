@@ -18,7 +18,7 @@ When a client makes a _changes request with `since=low:high`, Sync Gateway will 
 
 SG doesn't use the `high` component on an incoming _changes request - it's only sent to the client to identify the real sequence number of a revision with a compound key, and to distinguish between multiple keys with the same 'low' value. 
 
-### Finding `missed` values during continuous processing
+### Filling `missed` values during continuous processing
 
 When a `missed` sequence arrives, it triggers (new) processing to push that value to the channel cache, and alert any current continuous processes that have channel visibility to the sequence.  
 
