@@ -16,6 +16,8 @@ When an skipped sequence number eventually shows up on the feed, check whether t
 
 When a client makes a _changes request with `since=low:high`, Sync Gateway will handle as if it were a request with `since=low`.  Even though the client may have previously received some values between low and high, we don't know what gaps may have existed in that range, and need to resend the entire set.  Sequences greater than the current `missed[0]` on the server will be sent as `missed[0]:seqno`.
 
+SG doesn't use the `high` component on an incoming _changes request - it's only sent to the client to identify the real sequence number of a revision with a compound key, and to distinguish between multiple keys with the same 'low' value. 
+
 ### Finding `missed` values during continuous processing
 
 When a `missed` sequence arrives, it triggers (new) processing to push that value to the channel cache, and alert any current continuous processes that have channel visibility to the sequence.  
