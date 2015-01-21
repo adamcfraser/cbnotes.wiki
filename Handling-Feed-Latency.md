@@ -1,8 +1,8 @@
 We want the Sync Gateway to be able to better adapt to occasional slow sequence numbers.  Currently we're buffering all sequence numbers, and will block any updates past the current highest sequence number until it shows up on the feed.  
 
-Chris proposed a composite sequence number approach, where incoming _changes requests could spawn two processes - a 'fast feed' that returned sequences as they show up on the tap feed, and a buffered feed that would fill any gaps.
+Chris proposed a composite sequence number approach, where incoming _changes requests could spawn two processes - a 'fast feed' that returned sequences as they show up on the feed, and a buffered feed that would fill any gaps.
 
-This conceptual approach doesn't align well with the current feed handling by the SG, unfortunately. We don't spawn new TAP/DCP feeds per incoming request - we just have a single instance of the TAP feed which is used to populate the channel caches.  Incoming requests are then served from the caches (with backfilling by view when needed).
+This conceptual approach doesn't align well with the current feed handling by the SG, unfortunately. We don't spawn new TAP/DCP feeds per incoming request - we just have a single instance of the feed which is used to populate the channel caches.  Incoming _changes requests are then served from the caches (with backfilling by view when needed).
 
 The following proposal tries to follow the spirit of Chris's proposal - using a composite sequence number to allow SG to send sequences while waiting for gaps to be filled, with some tweaks to have it work with the channel caches.
 
