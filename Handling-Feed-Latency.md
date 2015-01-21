@@ -22,7 +22,7 @@ SG doesn't use the `high` component on an incoming _changes request - it's only 
 
 When a `missed` sequence arrives, it triggers (new) processing to push that value to the channel cache, and alert any current continuous processes that have channel visibility to the sequence.  
 
-Each time the continuous feed handling completes an iteration (see "how _changes works"), it should update the value it writes as 'low' in the compound key to the current `missed[0]` value.  
+Each time the continuous feed handling completes an iteration (see [How _changes works](https://github.com/adamcfraser/cbnotes/wiki/How-_changes-works)), it should update the value it writes as 'low' in the compound key to the current `missed[0]` value.  
 
 The implementation will need to ensure that there isn't a race condition where the `missed[0]` gets pushed to the continuous feed at the same time a new iteration is rolling over, so that sequence numbers are sent with low=(the new `missed[0]`) before the filled value has been sent.
 
