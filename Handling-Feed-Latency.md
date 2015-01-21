@@ -14,15 +14,15 @@ When an skipped sequence number eventually shows up on the feed, check whether t
 
 ### Handling client requests with compound sequences
 
-When a client makes a _changes request with `since=low:high`, Sync Gateway will handle as if it were a request with `since=low`.  Even though the client may have previously received some values between low and high, we don't know what gaps may have existed in that range, and need to resend the entire set.  Sequences greater than the current missed[0] on the server will be sent as missed[0]:seqno.
+When a client makes a _changes request with `since=low:high`, Sync Gateway will handle as if it were a request with `since=low`.  Even though the client may have previously received some values between low and high, we don't know what gaps may have existed in that range, and need to resend the entire set.  Sequences greater than the current `missed[0]` on the server will be sent as `missed[0]:seqno`.
 
 ### Finding `missed` values during continuous processing
 
 When a `missed` sequence arrives, it triggers (new) processing to push that value to the channel cache, and alert any current continuous processes that have channel visibility to the sequence.  
 
-Each time the continuous feed handling completes an iteration (see "how _changes works"), it should update the value it writes as 'low' in the compound key to the current missed[0] value.  
+Each time the continuous feed handling completes an iteration (see "how _changes works"), it should update the value it writes as 'low' in the compound key to the current `missed[0]` value.  
 
-The implementation will need to ensure that there isn't a race condition where the missed[0] gets pushed to the continuous feed at the same time a new iteration is rolling over, so that sequence numbers are sent with low=(the new missed[0]) before the filled value has been sent.
+The implementation will need to ensure that there isn't a race condition where the `missed[0]` gets pushed to the continuous feed at the same time a new iteration is rolling over, so that sequence numbers are sent with low=(the new `missed[0]`) before the filled value has been sent.
 
 ### Purging long-missing sequences from `missed`
 We want to handle the case where a sequence is actually missing (and not just coming late on the feed).  This should be an infrequent scenario (such as SG crash while holding a sequence for update), so we can set a relatively large timeout for purging from the `missed` set.
@@ -34,8 +34,8 @@ Propose to store the `missed` set in memory only, at least initially. On SG rest
 
 The problematic scenario is the case where, on SG startup, sequences earlier than _sync:seq aren't yet available to a view query.  Need to investigate whether this is a legitimate concern.  If so, one approach would be to execute a view query for the n sequences prior to _sync:seq, and use those to both warm the channel caches and initialize the `missed[]` set.
 
-Periodic persistence of the `missed` set for a SG node is another possible approach that could be considered as a future enhancement - the current high sequence number and `missed` set could be persisted periodically, and on restart SG could warm the channel caches from the previous missed[0].  
+Periodic persistence of the `missed` set for a SG node is another possible approach that could be considered as a future enhancement - the current high sequence number and `missed` set could be persisted periodically, and on restart SG could warm the channel caches from the previous `missed[0]`.  
 
 ### Handling multiple SG nodes
-It's possible that different SG nodes talking to the same CBS cluster would each have a different `missed` set.  This shouldn't be a problem - a client that jumps between SG nodes will just get different missed[0] values in their compound key if they switch between SG nodes, but at worst will retrieve redundant documents (that will get handled by the client revs_diff).
+It's possible that different SG nodes talking to the same CBS cluster would each have a different `missed` set.  This shouldn't be a problem - a client that jumps between SG nodes will just get different `missed[0]` values in their compound key if they switch between SG nodes, but at worst will retrieve redundant documents (that will get handled by the client revs_diff).
 
