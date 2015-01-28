@@ -10,6 +10,20 @@ changes.go.248: Finding the current entry with the minimum sequence.  Should jus
 
 changes.go.272: If minSeq comes back earlier than Since, skips.  minSeq won't have lowSeq.  If since has lowSeq, we want to use it.
 
+### MissedSequenceQueue
+
+MissedSequenceQueue tracks late-arriving sequences that get skipped by the normal changes processing. When _addPendingLogs runs, if the MaxChannelLogPendingWaitTime is exceeded (or MaxChannelLogPendingCount), it adds the blocking sequence (c.nextSequence) to the missed queue and increments c.nextSequence.
+
+MissedSequenceQueue doesn't need to doing sorting on input, as new entries can always be appended to the end (c.nextSequence is always increasing), so it's implemented as a slice of uint64.  When a missed sequence arrives, we do a binary search in the slice to find and remove.
+
+### FoundSequenceList
+
+When a previously skipped sequence finally arrives in the feed, we need to remove from MissedSequenceQueue and send to any connected clients.  FoundSequenceList tracks these.
+
+Considered using a listener/broadcast model to update all currently connected clients that a found sequence had arrived, but had performance concerns about this approach when we have a very large number of connected clients.
+
+Instead, decided to maintain a single FoundSequenceList, and have 
+
 
 
  
