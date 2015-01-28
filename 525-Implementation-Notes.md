@@ -8,6 +8,8 @@ changes.go.209: When deciding whether to create a new entry for the user object 
 
 changes.go.248: Finding the current entry with the minimum sequence.  Should just be comparison of sequences in the channel caches, which don't have a LowSeq set (it's only on values sent to/from the client, not in the caches)
 
+changes.go.272: If minSeq comes back earlier than Since, skips.  minSeq won't have lowSeq.  If since has lowSeq, we want to use it.
+
 
 
  
