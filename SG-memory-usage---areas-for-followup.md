@@ -27,6 +27,8 @@ Here ChannelMap is a map of channel names (string) to a struct containing:
   Deleted bool
 ```
 
+Not memory related, but channel cache iterates through the entire cache on append to find/remove any duplicate DocIds.
+
 ### Revision Cache
 
 We do a put to the revision cache every time a doc gets saved.  Set to capacity 5000.  Cache is a lruList of revisions, and a map of pointers to entries on that list. 
