@@ -8,6 +8,7 @@ lag-queue is made up of:
   * get changeCache write lock
   * is next sequence
     * _addToCache
+    * _addPendingLogs()
   * is pending
     * adds to pending
     * if past maxPending, does _addPendingLogs()
