@@ -19,3 +19,4 @@ On the changes feed side, the key change would be to only return entries earlier
 For the channel caches, they would need to ensure they don't purge anything later than c.nextSequence, regardless of the cache limits.  In fact they probably want to keep at least channelCacheMinLength entries earlier than c.nextSequence.
 
 
+
