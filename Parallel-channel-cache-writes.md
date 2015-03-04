@@ -16,6 +16,6 @@ Propose to write sequences to the channels caches in parallel as soon as we get 
 
 On the changes feed side, the key change would be to only return entries earlier than c.nextSequence.  Ignore anything else found in the channel caches.  So the changes feeds ignore anything earlier than c.nextSequence, in the same way they do now. 
 
-For the channel caches, they would need to ensure they don't purge anything later than c.nextSequence, regardless of the cache limits.  
+For the channel caches, they would need to ensure they don't purge anything later than c.nextSequence, regardless of the cache limits.  In fact they probably want to keep at least channelCacheMinLength entries earlier than c.nextSequence.
 
 
