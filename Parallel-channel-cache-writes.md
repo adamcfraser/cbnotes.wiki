@@ -19,11 +19,11 @@ On the changes feed side, the key change would be to only return entries earlier
 For the channel caches, they would need to ensure they don't purge anything later than c.nextSequence, regardless of the cache limits.  In fact they probably want to keep at least channelCacheMinLength entries earlier than c.nextSequence.
 
 
-# Benefits
+### Benefits
 
  - Use multiple processes to write to channel caches
 
-# Implications
+### Implications
 
  - More inserts into channel caches (vs. appends), as more sequences will be getting sent out of order
  - Concurrent writes to the same channel cache will still be blocking (based on the channel cache lock)
