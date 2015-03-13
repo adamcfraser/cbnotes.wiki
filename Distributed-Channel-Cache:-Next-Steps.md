@@ -17,3 +17,5 @@ Ideally we'd want any SG node to be able to act as a cache writer, and use a sta
 ### Push-based notification to Cache Readers
 
 Instead of cache readers polling the channel clock data to manage notification, use Channel Cache DCP -> projector -> Cache Readers to monitor updates to the channel clocks.  Ideally we'd want cache readers to be able to modify their projector filter at runtime based on the the channels they need (with some latency built in - we don't want to be constantly dropping/adding channels as client _changes requests come in)
+
+
