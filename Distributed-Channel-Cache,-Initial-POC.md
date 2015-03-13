@@ -1,8 +1,4 @@
-End goal is to remove the responsibility for each SG node to maintain a local in-memory channel cache of all changes seen in the cluster, to improve the ability to scale out a SG cluster.
-
-## Goals of Initial POC
-* Performance profiling for SG nodes using memcached bucket 
-* Uncover any unexpected obstacles in swapping out the local cache
+Overall goal is to remove the responsibility for each SG node to maintain a local in-memory channel cache of all changes seen in the cluster, which impairs the ability improve performance by scaling out a SG cluster.
 
 ## Current in-memory cache functionality
 The in-memory cache consists of a single **change cache**, which manages a collection of **channel caches**.  When a mutation is received on the server feed (TAP or DCP), it's sent to the change cache for processing.  There are some specifics in this handling worth calling out, to ensure they are carried over to an external caching approach.
@@ -25,26 +21,32 @@ The in-memory cache consists of a single **change cache**, which manages a colle
 
 
 
-## High-level design 
-* Use a memcached bucket to store channel cache information, instead of in memory.  
-* All sync gateway nodes do cache reads from the bucket, instead of maintaining in-memory cache.  
+## Distributed Channel Cache - High-level design 
+* Use a memcached bucket to store channel caches.    
+* All sync gateway nodes would do their cache reads from this bucket, instead of from the in-memory cache.  
 * Assign a single node in the SG cluster as a cache writer. 
   * Cache writer works the TAP feed, and writes a document to the channel cache bucket for each sequence/channel combination.  
   * Cache writer does the same sequence buffering done today, to ensure that contents of the channel cache are complete
   * Cache writer periodically writes 'channel clock' information to the channel cache bucket (count of writes per channel)
 
 
+## Goals of Initial POC
+* Performance profiling for SG nodes using memcached bucket 
+* Uncover any unexpected obstacles in swapping out the local cache
+
 ## Simplifications for Initial POC
-* Single cache writer
-* Cache writer always starts at zero with empty cache bucket.  No handling for stop/start of cache writer, appending to existing bucket 
-* No cache expiry/pruning
-* Single cache writer, defined with config settings
+* Single cache writer, defined based on server config
   * no election of cache writer
   * no failover/recovery for cache writer
+* Cache writer always starts at zero with empty cache bucket.  No handling for stop/start of cache writer, appending to existing bucket 
+* No cache expiry/pruning
 * Cache readers poll the cache for change notification - no push notification
 
-## Future plans
-* Add ability to distribute the cache writer work across multiple nodes in the SG cluster.  Could use projector to shard the base bucket feed to multiple writers.  Additional complexity to manage sequence buffering across writers.
+## Future enhancements
+1. Add ability to distribute the cache writer work across multiple nodes in the SG cluster.  
+  * Use projector to shard the base bucket feed to multiple writers.  Additional complexity to manage sequence buffering across writers.
+2. Use projector on the DCP feed from the memcached bucket to manage channel update notifications to the SG cluster.  Use projector to filter the feed by channel.  Support runtime updates of the filter by SG nodes, as the set of channels they are actively monitoring.
+
 
 
 ## Cache Readers
@@ -88,4 +90,3 @@ Channel Cache API used during _changes processing
 
 Channel Cache API used during other processing
 * PruneCache
-* 
