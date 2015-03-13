@@ -1,5 +1,3 @@
-#Next Steps
-
 ## Multiple Cache Writers
 
 We'll want the ability to distribute the cache writer work across multiple nodes in the SG cluster.  The 2i projector/router components could be used to distribute the DCP feed to multiple nodes for cache processing.  The main challenge here will be around sequence processing - with multiple cache writers, we can't rely on a single node to manage sequence buffering.  
