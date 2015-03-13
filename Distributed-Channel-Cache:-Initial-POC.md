@@ -48,6 +48,8 @@ See [next steps](https://github.com/adamcfraser/cbnotes/wiki/Distributed-Channel
 
 For cache readers, we should be able to replicate the current cache read API with equivalent calls to return data from the memcached bucket.  The only exception would be the late sequence feed processing - those calls would be a no-op in the POC.
 
+The main change for readers is the periodic polling of the channel cache clocks, and using the results to drive the existing Wait/Notify functionality.
+
 
 ## Open issues
 
