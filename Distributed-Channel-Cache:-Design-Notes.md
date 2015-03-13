@@ -5,5 +5,5 @@ The overall goal for a distributed channel cache is to remove the responsibility
 * [Initial proof-of-concept - design notes](https://github.com/adamcfraser/cbnotes/wiki/Distributed-Channel-Cache:-Initial-POC)
   * Overview of the design for the initial POC, which is intended to validate some of the initial assumptions about whether moving the channel cache to a memcached bucket allows us to scale out Sync Gateway cache readers in the way we expect.
 * [Next Steps - what needs to be done beyond the initial POC](https://github.com/adamcfraser/cbnotes/wiki/Distributed-Channel-Cache:-Next-Steps)
-  * Addressing some of the features that were excluded from the initial POC.
+  * Addresses the features that were excluded from the initial POC.
 
