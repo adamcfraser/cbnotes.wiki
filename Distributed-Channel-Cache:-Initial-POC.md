@@ -1,10 +1,8 @@
-Overall goal is to remove the responsibility for each SG node to maintain a local in-memory channel cache of all changes seen in the cluster, which impairs the ability improve performance by scaling out a SG cluster.
-
-## Goals of Initial POC
+There are two main goals for the initial POC:
 * Performance profiling for SG nodes using memcached bucket 
-* Uncover any unexpected obstacles in swapping out the local cache
+* Validate that the existing in-memory cache can be swapped out 
 
-## Distributed Channel Cache - Initial POC - High-level design 
+## High-level design - Initial POC
 
 `Note: The following describes an initial implemention, intended to evaluate the above criteria.  See below for more discussion on subsequent functionality, including multiple cache writers, advanced sequence processing, etc.`
 
