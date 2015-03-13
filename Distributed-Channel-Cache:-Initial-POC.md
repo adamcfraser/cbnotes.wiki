@@ -27,6 +27,7 @@ One SG node will be identified as the cache writer, based on entries in the Sync
 The cache writer will buffer the tap feed in the same way the current change cache does. 
 
 **One doc vs multiple doc channel caches**
+
 There have been discussions debating whether the representation of the channel cache in the memcached bucket should be a single document per channel (containing the cache contents), or multiple documents per channel. 
 
 At this point the benefits of the multiple doc approach outweigh the benefits of the single-doc approach.  While the single doc simplifies the notification handling, it has a few potential pitfalls:
