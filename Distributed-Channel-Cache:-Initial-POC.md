@@ -4,7 +4,7 @@ There are two main goals for the initial POC:
 
 ## High-level design - Initial POC
 
-`Note: The following describes an initial implemention, intended to evaluate the above criteria.  See below for more discussion on subsequent functionality, including multiple cache writers, advanced sequence processing, etc.`
+`Note: The following describes an initial implemention, intended to evaluate the above criteria.  See [next steps](https://github.com/adamcfraser/cbnotes/wiki/Distributed-Channel-Cache:-Next-Steps) for more discussion on subsequent functionality, including multiple cache writers, advanced sequence processing, etc.`
 
 Use a memcached bucket to store the channel cache data.  Define a key based on channel name and sequence number to allow fast, key-based retrieval of sequences for a given channel.  All sync gateway nodes would do their cache reads from this bucket.    
 
