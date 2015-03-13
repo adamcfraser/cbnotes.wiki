@@ -15,3 +15,30 @@ The in-memory cache consists of a single **change cache**, which manages a colle
 * Doc ID deduplication.  When a new sequence is written to the channel cache, any previous sequences sharing the same sequence are removed from the cache.  This avoids the cache getting filled with 50 (or 500) revisions of a single volatile document.  
 * Tracking 'validFrom', which identifies the oldest sequence that a cache is valid from.  Any incoming queries for data older than that sequence need to be retrieved via a view query
 * Executing view queries, and backfilling the channel cache from the results when appropriate.
+
+
+## API Notes
+
+Change Cache API used for feed processing
+* DocChanged
+
+Change Cache API used during _changes processing
+* GetChangesInChannel(channel, options)
+* getOldestSkippedSequence()
+
+Change Cache API used for other processing
+* GetChangeLog(channelname, since) - used by handleDumpChannel
+
+
+Channel Cache API used during feed processing
+* addToCache
+
+Channel Cache API used during _changes processing
+* InitLateSequenceClient
+* GetLateSequencesSince
+* ReleaseLateSequenceClient
+* GetCachedChanges(options)
+* GetChanges(options)
+
+Channel Cache API used during other processing
+* PruneCache
