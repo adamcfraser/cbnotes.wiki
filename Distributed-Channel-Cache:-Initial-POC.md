@@ -23,7 +23,18 @@ Initially, assign a single node in the SG cluster as the cache writer. Cache wri
 
 One SG node will be identified as the cache writer, based on entries in the Sync Gateway config (similar to the way shadowing is defined today).  The config will define the memcached bucket connection information for the cache writer.  
 
-The cache writer will buffer the tap feed in the same way the current change cache does.  
+The cache writer will buffer the tap feed in the same way the current change cache does. 
+
+
+## Notification
+
+The current changes cache does a callback to the _changes feed handler whenever a channel cache is updated, to notify any continuous or longpoll _changes feeds listening to that channel that they should poll the cache for updates.
+
+For the initial POC, the notification processing will be simplified:
+- The cache writer will update a 'channel clock' document whenever it writes an entry to the cache for the channel.  
+- Cache readers will run a process to intermittently (every 500ms?) poll the channel clocks, and notify any active _changes feeds.  
+
+See [next steps](https://github.com/adamcfraser/cbnotes/wiki/Distributed-Channel-Cache:-Next-Steps#push-based-notification-to-cache-readers) for discussion of later enhancements to notification.
 
 
 
