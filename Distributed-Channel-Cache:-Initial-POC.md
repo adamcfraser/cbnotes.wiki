@@ -2,7 +2,7 @@ There are two main goals for the initial POC:
 * Performance profiling for SG nodes using memcached bucket 
 * Validate that the existing in-memory cache can be swapped out 
 
-## High-level design - Initial POC
+## High-level design 
 
 **Note: The following describes an initial implemention, intended to evaluate the above criteria.  See [next steps](https://github.com/adamcfraser/cbnotes/wiki/Distributed-Channel-Cache:-Next-Steps) for more discussion on the full set of functionality, including multiple cache writers, advanced sequence processing, and improved notification.**
 
