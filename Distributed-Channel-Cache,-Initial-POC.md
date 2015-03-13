@@ -39,7 +39,7 @@ Initially, assign a single node in the SG cluster as the cache writer. Cache wri
 * No cache expiry/pruning
 * Cache readers poll the cache for change notification - no push notification
 
-### Next Steps
+#Next Steps
 
 ## Multiple Cache Writers
 
