@@ -1,6 +1,6 @@
 We want to optimize the cache writer to support parallel cache writes for tap feed entries.  This could be either parallel goroutines writing entries on a single cache writer node, or multiple cache writer nodes.
 
-The current cache design assumes serialized, ordered sequence processing - when a cache reader sees an update on a cache clock, they can assume that everything written to the cache is complete (no gaps).
+The current cache design assumes serialized, ordered sequence processing (see Non-sparse Cache Design, below) - when a cache reader sees an update on a cache clock, they can assume that everything written to the cache is complete (no gaps).
 
 To support concurrent writes, we need to define a **stable sequence** value for cache readers.  The stable sequence value is the guarantee to writers that all sequences prior to the stable sequence have been written to the cache. 
 
