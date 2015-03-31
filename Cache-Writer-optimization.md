@@ -32,12 +32,7 @@ If the cache writer updates the clock between 1. and 2., it can result in an emp
 
 
 
-
- 
-
-
-
- 
+***
 
 ### Non-sparse Cache Design
 
@@ -97,7 +92,7 @@ Cons:
   - for multi-streamed or multiple writers, high contention on busy channels
 - unused storage for sparse channels, could be as low as 1 file per sequence
 
-
+***
 ### Sparse Cache Design
 
 ####Data Model
@@ -150,7 +145,6 @@ Benefits:
 Cons:
 - more storage needed per sequence in the block (fewer sequences per block)
 - need to identify which block to write a particular sequence to.  Could continue with fixed sequence ranges for blocks, but has the same potential for underused storage
-
 
 
 
