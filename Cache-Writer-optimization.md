@@ -1,5 +1,42 @@
-We want to optimize the cache writer to support:
-- parallel cache writes for tap feed entries
+We want to optimize the cache writer to support parallel cache writes for tap feed entries.  This could be either parallel goroutines writing entries on a single cache writer node, or multiple cache writer nodes.
+
+The current cache design assumes serialized, ordered sequence processing - when a cache reader sees an update on a cache clock, they can assume that everything written to the cache is complete (no gaps).
+
+To support concurrent writes, we need to define a **stable sequence** value for cache readers.  The stable sequence value is the guarantee to writers that all sequences prior to the stable sequence have been written to the cache. 
+
+**Implementation Notes**
+ 
+Cache Writer
+- Reads the tap feed, and buffers a set of n sequences
+- Starts a process to cache these sequences in parallel
+  - Groups the sequences by channel
+  - Starts a goroutine for each channel update, passing the set of sequences.  Will update cache blocks and cache clock
+  - Starts a goroutine to write each sequence entry document
+- When process completes, updates a _cache:stableSequence document with the high sequence value written by the process, and repeats
+
+While the cache writing process is running, the cache writer is filling the buffer for the next iteration.  In an initial implementation we may not need any handling for minimum or maximum buffer size - each iteration can just take whatever is waiting in the queue.
+
+Cache Reader
+- can switch to using _cache:stableSequence as the initial notify trigger (via polling for now)
+- on notify, use the channel clocks to identify which _changes feeds to wake up
+- when processing channel blocks, ignore any sequences greater than stable_sequence
+
+Potential issues:
+
+1. Reader processing:
+  1. Reads an updated stableSequence value
+  2. Check whether channel clocks have been updated
+  3. Wake up _changes requests listening for those channels
+
+If the cache writer updates the clock between 1. and 2., it can result in an empty iteration of the _changes loop.  For _longpoll requests, that could result in an empty response.  No impact on correctness - just an additional round trip.
+
+
+
+
+ 
+
+
+
  
 
 ### Non-sparse Cache Design
