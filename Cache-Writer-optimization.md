@@ -64,7 +64,7 @@ Key: _cache_entry:[sequence]
 JSON document containing LogEntry information for a sequence returned by the _changes feed: DocID, RevID, Sequence, Flags
 
 
-####Write
+####Cache Write Operations
 For each tap feed entry:
 - 1 write for the _cache:entry document
   - stores the information sent by the _changes feed (DocID, RevID, Sequence, Flags)
@@ -75,8 +75,8 @@ For each tap feed entry:
 
 Total ops per feed entry: 1 + (# channels * 3)
 
-####Read
-For each poll iteration:
+####Cache Read Operations
+For each _changes feed iteration:
 - per channel:
   - 1 read of the cache clock
   - if clock shows changes
