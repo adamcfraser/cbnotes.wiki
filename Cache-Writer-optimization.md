@@ -98,4 +98,60 @@ Cons:
 - unused storage for sparse channels, could be as low as 1 file per sequence
 
 
+### Sparse Cache Design
+
+####Data Model
+**Cache Block**
+
+Key format:  _cache_block:[channelName]:[blockIndex] 
+
+Raw storage, with the format
+ - Block low sequence - 8 bytes.  Low sequence value for the block.
+ - Sequence list - 8 bytes per sequence, for sequence ID.  Uses signing bit to indicate removal.  Sequences are not guaranteed to be ordered within the block
+
+**Cache clock**
+
+Key = _cache_clock:[channelname]
+
+Integer value - incremented whenever a sequence is added to the channel
+
+**Cache entry**
+
+Key: _cache_entry:[sequence]
+JSON document containing LogEntry information for a sequence returned by the _changes feed: DocID, RevID, Sequence, Flags
+
+
+####Cache Write Operations
+For each tap feed entry:
+- 1 write for the _cache:entry document
+  - stores the information sent by the _changes feed (DocID, RevID, Sequence, Flags)
+- per channel:
+  - 1 append to the current cache block
+  - 1 incr for the cache clock
+
+Total ops per feed entry: 1 + (# channels * 2)
+
+####Cache Read Operations
+For each _changes feed iteration:
+- per channel:
+  - 1 read of the cache clock
+  - if clock shows changes
+     - 1 read of cache block (low potential for additional cache block read):
+       - read entire block and order sequences in memory
+       - per sequence:
+         - read of _cache:entry document
+
+Total ops per iteration: (# channels) * (2 + (#changes))
+
+
+Benefits:
+- no contention on write 
+
+Cons:
+- more storage needed per sequence in the block (fewer sequences per block)
+- need to identify which block to write a particular sequence to.  Could continue with fixed sequence ranges for blocks, but has the same potential for underused storage
+
+
+
+
 
