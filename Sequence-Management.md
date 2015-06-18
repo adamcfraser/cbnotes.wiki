@@ -41,7 +41,7 @@ Each document written by Sync Gateway includes a `sequence` value, stored in the
 
 Sync Gateway uses a counter document in the bucket to generate new sequence values (the `_sync:seq`).  Whenever Sync Gateway writes a new document to the bucket, it first does an atomic increment on the `_sync:seq` value to obtain a new sequence value.  
 
-####Sequence Processing on Write
+###Sequence Processing on Write
 
  1. Validate the document (using the Sync Function). 
  2. If valid, obtain a new sequence for the document by incrementing `_sync:seq`, and insert it as the `sequence` property in the document's `_sync` metadata.
