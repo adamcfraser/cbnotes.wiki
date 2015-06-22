@@ -46,7 +46,7 @@ Sync Gateway uses a counter document in the bucket to generate new sequence valu
  1. Validate the document (using the Sync Function). 
  2. If valid, obtain a new sequence for the document by incrementing `_sync:seq`, and insert it as the `sequence` property in the document's `_sync` metadata.
  3. Do a CAS update of the document
-   * If the CAS fails, 1 and 2 are repeated.  When repeated, the previously allocated sequence(s) are stored in the _sync metadata (as `unusedSequences`), for use during sequence buffering (see below).
+   * If the CAS fails, 1 and 2 are repeated.  When repeated, the previously allocated sequence(s) are stored in the document's _sync metadata (as `unusedSequences`), for use during sequence buffering (see below).
 
 
 ###Sequence Buffering
